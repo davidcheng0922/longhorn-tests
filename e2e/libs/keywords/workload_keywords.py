@@ -74,9 +74,10 @@ class workload_keywords:
         self.volume = Volume()
         self.retry_count, self.retry_interval = get_retry_count_and_interval()
 
-    def create_pod(self, pod_name, claim_name, block_volume=False, image=None, args=None):
+    def create_pod(self, pod_name, claim_name, block_volume=False, image=None, args=None, node_id=None):
         logging(f'Creating pod {pod_name} using pvc {claim_name}')
-        create_pod(new_pvc_pod_manifest(pod_name, claim_name, block_volume=block_volume, image=image, args=args))
+        node_name = self.node.get_node_by_index(node_id) if node_id is not None else None
+        create_pod(new_pvc_pod_manifest(pod_name, claim_name, block_volume=block_volume, image=image, args=args, node_name=node_name))
 
     def delete_pod(self, pod_name, namespace='default', wait=True):
         logging(f'Deleting pod {pod_name} in namespace {namespace}')
